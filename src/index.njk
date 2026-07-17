@@ -1,0 +1,380 @@
+---
+title: "The List — Ilya Sutskever's ~30 Papers on Modern AI"
+description: "A visual field guide to the ~30 papers Ilya Sutskever reportedly called the core of modern AI: summaries at three resolutions, an interactive timeline, a constellation of how the ideas connect, ranked-by-year and analytical charts, and curated reading paths."
+---
+{%- macro bar(label, value, max, color, cls='') -%}
+<div class="bar-row {{ cls }}"><span class="bl">{{ label }}</span><div class="bar-track"><div class="bar-fill" style="width:{{ (value / max * 100) | round(2) }}%;background:{{ color }}"></div></div><span class="bv">{{ value }}</span></div>
+{%- endmacro -%}
+{%- macro card(p) -%}
+<article class="card" id="card-{{ p.id }}" data-id="{{ p.id }}" data-themes="{{ p.themes | join(' ') }}" data-type="{{ p.type }}" data-year="{{ p.year }}" data-num="{{ p.n }}" data-diff="{{ p.difficulty }}" data-infl="{{ p.influence }}" style="--paper-c:var({{ p.primaryVar }})">
+  <div class="card-spine"></div>
+  <div class="card-head">
+    <span class="cat-no">{{ p.catNo }}</span>
+    <span class="card-type">{{ p.type }}</span>
+    <span class="card-year">{{ p.year }}</span>
+  </div>
+  <h3 class="card-title">{{ p.title }}</h3>
+  <p class="card-authors" title="{{ p.authors }}">{{ p.authorsShort }} · <span class="venue">{{ p.venue }}</span></p>
+  <div class="chips">
+    {%- for tm in p.themeMeta %}<span class="theme-chip" style="--chip-c:var({{ tm.cssVar }})">{{ tm.short }}</span>{% endfor -%}
+    <span class="diff" title="Difficulty {{ p.difficulty }} of 5">Diff <span class="pips">{% for i in range(1,6) %}<span class="{% if i > p.difficulty %}off{% endif %}">●</span>{% endfor %}</span></span>
+  </div>
+  <p class="sum sum-glance">{{ p.oneLiner }}</p>
+  <div class="sum sum-core">{{ p.core }}</div>
+  <div class="sum sum-deep">{% for para in p.deepParas %}<p>{{ para }}</p>{% endfor %}</div>
+  <ul class="key-ideas"><span class="ki-label">Key ideas</span>{% for k in p.keyIdeas %}<li>{{ k }}</li>{% endfor %}</ul>
+  <p class="why"><span class="why-label">Why it made the list</span>{{ p.whyIlya }}</p>
+  {%- if p.conns.length %}<div class="conns">{% for c in p.conns %}<button class="conn-chip" data-goto="{{ c.to }}" title="{{ c.title }}"><span class="cn">{{ c.catNo }}</span> {{ c.relation }}</button>{% endfor %}</div>{% endif -%}
+  <a class="card-link" href="{{ p.url }}" target="_blank" rel="noopener">Read the original <span class="arr">↗</span></a>
+</article>
+{%- endmacro -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+<div class="atlas">
+
+  <div class="topbar">
+    <div class="topbar-in">
+      <div class="brand"><span class="glyph">✦</span> The&nbsp;<b>List</b></div>
+      <nav class="topnav">
+        <a href="#prologue">Prologue</a>
+        <a href="#thesis">Thesis</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#constellation">Constellation</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#numbers">Numbers</a>
+        <a href="#chronicle">By Year</a>
+        <a href="#paths">Paths</a>
+        <a href="#afterward">Afterward</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light / dark theme" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+    </div>
+    <div class="scrollprog" aria-hidden="true"><i id="scrollProg"></i></div>
+  </div>
+
+  <header class="hero" id="prologue">
+    <canvas id="sky"></canvas>
+    <div class="hero-veil"></div>
+
+    <div class="wrap hero-in prologue">
+      <p class="kicker">Prologue · How the list came to be</p>
+      <div class="prologue-story">
+        <p class="prologue-lead">The exchange itself was private — around 2020, John Carmack, the programmer behind <em>Doom</em> and <em>Quake</em>, was retooling himself for AI and asked Ilya Sutskever, OpenAI's chief scientist, where to start. Everything the world knows about it traces to three public sources: <a href="https://dallasinnovates.com/exclusive-qa-john-carmacks-different-path-to-artificial-general-intelligence/" target="_blank" rel="noopener">Carmack's interview with Dallas Innovates</a> (February 2, 2023), <a href="https://x.com/ID_AA_Carmack/status/1622673143469858816" target="_blank" rel="noopener">his post on X four days later</a> (February 6, 2023), and <a href="https://x.com/keshavchan/status/1787861946173186062" target="_blank" rel="noopener">the tweet that surfaced the reconstructed list</a> (May 7, 2024). Here are all three, in order:</p>
+
+        <figure class="clip clip-interview">
+          <img src="{{ clips.interview }}" width="292" height="426" loading="lazy" alt="Pull-quote from the Dallas Innovates interview: “So I asked Ilya Sutskever, OpenAI's chief scientist, for a reading list. He gave me a list of like 40 research papers and said, ‘If you really learn all of these, you'll know 90% of what matters today.’ And I did. I plowed through all those things and it all started sorting out in my head.”">
+          <figcaption>The story breaks: Carmack recounting the exchange in <a href="https://dallasinnovates.com/exclusive-qa-john-carmacks-different-path-to-artificial-general-intelligence/" target="_blank" rel="noopener">“Exclusive Q&amp;A: John Carmack's ‘Different Path’ to Artificial General Intelligence,” Dallas Innovates</a> · February 2, 2023</figcaption>
+        </figure>
+
+        <p>The anecdote went around the internet within days — but the papers themselves weren't in it. Hacker News threads tried to guess the titles; nobody had the list. Four days after the interview, Carmack himself made it clear even he expected it to be published:</p>
+
+        <figure class="clip">
+          <img src="{{ clips.carmackTweet }}" width="550" height="321" loading="lazy" alt="John Carmack (@ID_AA_Carmack) on X, February 6, 2023: “I rather expected @ilyasut to have made a public post by now after all the discussion of the AI reading list he gave me. A canonical list of references from a leading figure would be appreciated by many. I would be curious myself about what he would add from the last three years.”">
+          <figcaption>Carmack, four days later, on <a href="https://x.com/ID_AA_Carmack/status/1622673143469858816" target="_blank" rel="noopener">X · February 6, 2023</a> — Ilya never posted it.</figcaption>
+        </figure>
+
+        <p>And there it stayed for fifteen months: the field's favourite piece of lore, a syllabus everyone had heard of and no one had seen. Then, in May 2024, this tweet surfaced a shared folder titled “Ilya 30u30” — <em>twenty-seven works</em> that spread everywhere as “Ilya's 30”:</p>
+
+        <figure class="clip">
+          <img src="{{ clips.keshavTweet }}" width="550" height="359" loading="lazy" alt="keshav (@keshavchan) on X, May 7, 2024: “til, Ilya sutskever gave john carmack this reading list of approx 30 research papers and said, ‘If you really learn all of these, you'll know 90% of what matters today.’” — with a link card to arc.net, “Ilya 30u30”.">
+          <figcaption>How the internet finally got a list: <a href="https://x.com/keshavchan/status/1787861946173186062" target="_blank" rel="noopener">@keshavchan on X · May 7, 2024</a>, linking an Arc folder of 27 works. Ilya has never confirmed it — and if the original stack really held “like 40” papers, no one knows what the rest were.</figcaption>
+        </figure>
+
+        <p class="prologue-hand">What follows is that circulated list, mapped in full — and at the very end, an answer to Carmack's curiosity: <a href="#afterward">what the list might add, 2020&nbsp;→&nbsp;today</a>.</p>
+      </div>
+    </div>
+
+    <div class="wrap hero-in hero-title">
+      <p class="kicker">A Field Guide · Catalog Nº 01–{{ atlas.stats.count }}</p>
+      <h1>The papers that make you <span class="em">understand</span> modern AI.</h1>
+      <p class="hero-sub">The list from that exchange, as it circulated: {{ atlas.stats.count }} papers, essays, and lectures — spanning a Hinton note from {{ atlas.stats.minYear }} to the scaling laws of {{ atlas.stats.maxYear }}. Read each at three resolutions, and trace how the ideas connect.</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="n"><b>{{ atlas.stats.count }}</b></div><div class="l">Works</div></div>
+        <div class="hstat"><div class="n">{{ atlas.stats.minYear }}–{{ atlas.stats.maxYear }}</div><div class="l">Span of years</div></div>
+        <div class="hstat"><div class="n">7</div><div class="l">Themes</div></div>
+        <div class="hstat"><div class="n">3</div><div class="l">Resolutions each</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="thesis">
+    <div class="wrap">
+      <p class="eyebrow">Why this list</p>
+      <div class="thesis-grid">
+        <div class="thesis-body">
+          <h2 class="plate-title">A curriculum disguised as a reading list.</h2>
+          <p class="lead">Read together, these works argue a single thesis: intelligence is compression. To predict the next token well, a model must find the shortest description of what it has seen — and finding short descriptions is what understanding is.</p>
+          <p>That is why the list reaches back past the neural-network boom. It starts with <strong>description length</strong> and <strong>Kolmogorov complexity</strong> — the mathematics of "the shortest program that explains the data" — then follows the idea forward as it puts on architecture: recurrence, convolution, attention, external memory, and finally the empirical <strong>scaling laws</strong> that turned the thesis into an engineering roadmap.</p>
+          <p>The through-line runs from Hinton's 1993 argument that a good model is a short one, through AlexNet lighting the fuse in 2012, through the Transformer dissolving recurrence in 2017, to Kaplan's 2020 discovery that loss falls on a predictable curve as you add parameters, data, and compute. Use the control below to move between a one-line <strong>glance</strong>, the <strong>core</strong> idea, and a <strong>deep</strong> read of any work.</p>
+        </div>
+        <aside class="legend-card">
+          <h4>The seven themes</h4>
+          {%- for k in atlas.themeOrder %}{% set t = atlas.themes[k] %}
+          <div class="legend-row">
+            <span class="dot" style="background:var({{ t.cssVar }})"></span>
+            <div><span class="name">{{ t.label }}</span><span class="desc">{{ t.desc }}</span></div>
+            <span class="cnt">{{ atlas.themeCountMap[k] }}</span>
+          </div>
+          {%- endfor %}
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <p class="eyebrow">Plate I · The Timeline</p>
+      <h2 class="plate-title">Twenty-seven years, seven currents.</h2>
+      <p class="plate-lede">Each work sits on its theme's lane at its year of publication; the mark's size tracks its influence. Notice the long theoretical prehistory, then the density after 2012 — the deep-learning ignition. Hover a mark for detail, click it to jump to its entry.</p>
+    </div>
+    <div class="wrap">
+      <div class="scrollx"><div class="timeline-wrap"><svg class="plot" id="timelineSvg" role="img" aria-label="Timeline of the papers by theme and year"></svg></div></div>
+    </div>
+  </section>
+
+  <section id="constellation">
+    <div class="wrap">
+      <p class="eyebrow">Plate II · The Constellation</p>
+      <div class="constel-shell">
+        <div class="constel-box"><svg id="constel" viewBox="0 0 640 640" role="img" aria-label="Constellation graph of how the papers build on one another"></svg></div>
+        <div class="constel-note">
+          <h3>The ideas are one connected sky.</h3>
+          <p>Every line is a debt: one work building on, generalizing, or answering another — {{ atlas.stats.totalConnections }} links in all. The papers cluster by theme around a shared center — prediction and compression — and grow outward with time, the oldest ideas nearest the core.</p>
+          <p>Bahdanau's alignment feeds the Transformer, which the Annotated Transformer makes runnable and the scaling laws stretch to their limit. ResNet's identity shortcut echoes forward. Description length ties Hinton to Kolmogorov to the variational autoencoder.</p>
+          <div class="constel-hint"><span class="k">Hover</span> a star to light its connections · <span class="k">Click</span> to open its entry</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="wrap">
+      <p class="eyebrow">Plate III · The Catalog</p>
+      <h2 class="plate-title">The twenty-seven, in full.</h2>
+      <p class="plate-lede">Filter by theme or format, choose an order, and set the reading depth — right here. Shown newest first by default; every entry links to the original source.</p>
+    </div>
+    <div class="cat-toolbar" id="catToolbar">
+      <div class="cat-toolbar-in">
+        <div class="tb-line">
+          <div class="tb-group">
+            <span class="tb-label">Read at</span>
+            <div class="segmented" id="resControl" role="group" aria-label="Summary resolution">
+              <button data-res="glance" aria-pressed="false"><span class="rdot"></span>Glance</button>
+              <button data-res="core" aria-pressed="true"><span class="rdot"></span>Core</button>
+              <button data-res="deep" aria-pressed="false"><span class="rdot"></span>Deep</button>
+            </div>
+          </div>
+          <div class="tb-group tb-sort" role="group" aria-label="Sort order">
+            <span class="tb-label">Sort</span>
+            <button class="sbtn active" data-sort="year-desc">Newest</button>
+            <button class="sbtn" data-sort="year-asc">Oldest</button>
+            <button class="sbtn" data-sort="num">Catalog №</button>
+            <button class="sbtn" data-sort="infl">Influence</button>
+            <button class="sbtn" data-sort="diff">Difficulty</button>
+          </div>
+          <div class="match-count" id="matchCount"><b>{{ atlas.stats.count }}</b> of {{ atlas.stats.count }} works</div>
+        </div>
+        <div class="tb-line">
+          <div class="tb-group tb-filter" role="group" aria-label="Filter by theme">
+            <span class="tb-label">Theme</span>
+            <button class="fbtn active" data-filter="theme" data-value="all">All</button>
+            {%- for k in atlas.themeOrder %}{% set t = atlas.themes[k] %}<button class="fbtn" data-filter="theme" data-value="{{ k }}" style="--fc:var({{ t.cssVar }})"><span class="fdot"></span>{{ t.short }}</button>{% endfor %}
+          </div>
+          <div class="tb-group tb-filter" role="group" aria-label="Filter by format">
+            <span class="tb-label">Format</span>
+            <button class="fbtn active" data-filter="type" data-value="all">All</button>
+            {%- for t in atlas.typeSelect %}<button class="fbtn" data-filter="type" data-value="{{ t.key }}">{{ t.label }}</button>{% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="catalog" id="catalogGrid" data-res="core">
+        {%- for p in atlas.papers %}{{ card(p) }}{% endfor -%}
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <p class="eyebrow">Plate IV · By the Numbers</p>
+      <h2 class="plate-title">The shape of the list.</h2>
+      <p class="plate-lede">Twenty-seven works, measured: when they arrived, how the field compounded, who keeps showing up, and which ideas sit at the center of the web.</p>
+
+      <div class="viz-grid">
+        <div class="stat-card">
+          <h4>The field compounds</h4>
+          <p class="sub">Cumulative count of these foundational works in existence by each year — flat for two decades, then a rush.</p>
+          <svg class="plot-svg" id="cumSvg" role="img" aria-label="Cumulative number of works over time"></svg>
+        </div>
+        <div class="stat-card">
+          <h4>Influence × year</h4>
+          <p class="sub">Every work placed by year (x) and influence (y); bubble size tracks influence, colour marks its theme. Hover for detail.</p>
+          <svg class="plot-svg" id="scatterSvg" role="img" aria-label="Scatter plot of influence versus year"></svg>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="margin-top:18px;">
+        <div class="stat-card">
+          <h4>Works per year</h4>
+          <div class="yearchart" id="yearChart">
+            {%- for y in atlas.stats.yearCounts %}
+            <div class="ybar{% if y.count == atlas.stats.maxYearCount and y.count > 0 %} peak{% endif %}"><span class="yn">{% if y.count %}{{ y.count }}{% endif %}</span><div class="yb" style="height:{{ (y.count / atlas.stats.maxYearCount * 88) | round(1) }}px" title="{{ y.year }}: {{ y.count }}"></div><span class="yl">{% if y.year % 5 == 0 or y.year == atlas.stats.minYear or y.year == atlas.stats.maxYear %}{{ y.year }}{% endif %}</span></div>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="stat-card">
+          <h4>By theme</h4>
+          {%- for t in atlas.stats.themeCounts %}{{ bar(t.label, t.count, atlas.stats.maxThemeCount, 'var(' + t.cssVar + ')') }}{% endfor %}
+        </div>
+        <div class="stat-card">
+          <h4>By format &amp; difficulty</h4>
+          {%- for t in atlas.stats.typeCounts %}{{ bar(t.label, t.count, atlas.stats.maxTypeCount, 'var(--gold)') }}{% endfor %}
+          <div style="border-top:1px solid var(--hair-soft);margin:16px 0 14px;"></div>
+          {%- for d in atlas.stats.difficultyCounts %}{{ bar(d.label, d.count, atlas.stats.maxDiff, 'var(--ink-3)') }}{% endfor %}
+        </div>
+      </div>
+
+      <div class="stats-grid" style="margin-top:18px;">
+        <div class="stat-card">
+          <h4>Who shows up most</h4>
+          <p class="sub">Names appearing on two or more of the works Ilya chose.</p>
+          {%- for a in atlas.stats.authors %}{{ bar(a.name, a.count, atlas.stats.maxAuthorCount, 'var(--t-att)', 'curator' if a.name == 'Sutskever' else '') }}{% endfor %}
+          {%- if atlas.stats.hasSutskever %}<div class="curator-note">The curator is on his own list: <b>Sutskever</b> co-authored three of these works.</div>{% endif %}
+        </div>
+        <div class="stat-card">
+          <h4>Most-connected papers</h4>
+          <p class="sub">Hubs of the citation web — how many other works each one links to.</p>
+          {%- for h in atlas.stats.hubs %}
+          <a href="#card-{{ h.id }}" data-goto="{{ h.id }}" class="bar-row hub-row" style="text-decoration:none">
+            <span class="hno">{{ h.catNo }}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:{{ (h.degree / atlas.stats.maxHubDegree * 100) | round(1) }}%;background:var({{ h.cssVar }})"></div></div>
+            <span class="bv">{{ h.degree }}</span>
+          </a>
+          {%- endfor %}
+        </div>
+        <div class="stat-card">
+          <h4>At a glance</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:20px 30px;margin-top:4px;">
+            <div class="hstat"><div class="n">{{ atlas.stats.count }}</div><div class="l">Works</div></div>
+            <div class="hstat"><div class="n">{{ atlas.stats.paperCount }}</div><div class="l">Peer-reviewed</div></div>
+            <div class="hstat"><div class="n">{{ atlas.stats.totalConnections }}</div><div class="l">Connections</div></div>
+            <div class="hstat"><div class="n">{{ atlas.stats.peakYear }}</div><div class="l">Peak year</div></div>
+            <div class="hstat"><div class="n">{{ atlas.stats.span }}</div><div class="l">Year span</div></div>
+            <div class="hstat"><div class="n">7</div><div class="l">Themes</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chronicle">
+    <div class="wrap">
+      <p class="eyebrow">Plate V · The Chronicle</p>
+      <h2 class="plate-title">The list, ranked by year.</h2>
+      <p class="plate-lede">All {{ atlas.stats.count }} works in strict chronological order — the shape of a field assembling itself, from a 1993 note on description length to the 2020 scaling laws. Click any row to open its entry.</p>
+      <div class="chronicle">
+        <div class="chron-head"><span>#</span><span>Year</span><span>Work</span><span>Theme</span><span class="r-infl">Influence</span></div>
+        {%- for c in atlas.chronicle %}
+        <a href="#card-{{ c.id }}" data-goto="{{ c.id }}" class="chron-row">
+          <span class="chron-rank">{{ c.rank | pad2 }}<span class="catno">{{ c.catNo }}</span></span>
+          <span class="chron-year">{{ c.year }}</span>
+          <span class="chron-main"><span class="chron-title">{{ c.title }}</span><span class="chron-auth">{{ c.authorsShort }} · {{ c.type }}</span></span>
+          <span class="chron-theme"><span class="cdot" style="background:var({{ c.primaryVar }})"></span>{{ c.themeShort }}</span>
+          <span class="chron-infl"><span class="track"><span class="fill" style="width:{{ (c.influence / 5 * 100) | round(0) }}%"></span></span><span class="iv">{{ c.influence }}</span></span>
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="paths">
+    <div class="wrap">
+      <p class="eyebrow">Plate VI · Reading Paths</p>
+      <h2 class="plate-title">Four routes through the list.</h2>
+      <p class="plate-lede">The list has no prescribed order. These are curated threads — read top to bottom, each is a story that stands on its own.</p>
+      <div class="paths" style="margin-top:36px;">
+        {%- for P in atlas.paths %}
+        <div class="path-card">
+          <div class="ph"><span class="pn">{{ P.name }}</span></div>
+          <h3>{{ P.title }}</h3>
+          <p class="pd">{{ P.desc }}</p>
+          <ul class="path-steps">
+            {%- for s in P.steps %}
+            <li style="--step-c:var({{ s.cssVar }})">
+              <a href="#card-{{ s.id }}" data-goto="{{ s.id }}"><span class="pstep-no">{{ s.catNo }}</span>{{ s.title }}</a>
+              <span class="pstep-meta">{{ s.authorsShort }} · {{ s.year }}</span>
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="afterward">
+    <div class="wrap">
+      <p class="eyebrow">Plate VII · Afterward</p>
+      <h2 class="plate-title">2020 → today: what the list would add.</h2>
+      <p class="plate-lede">The list stops at the 2020 scaling laws — the eve of the storm those papers predicted. Carmack wondered what Ilya “would add from the last three years.” These are this guide's candidates: the works since 2020 most likely to earn a place beside the twenty-seven. Our curation, not Ilya's — read it as the next chapter, not canon.</p>
+      <div class="after-list">
+        {%- for a in after %}
+        <div class="after-row">
+          <span class="after-year">{{ a.year }}</span>
+          <div class="after-main">
+            <a class="after-title" href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }} <span class="arr">↗</span></a>
+            <span class="after-auth">{{ a.authors }}</span>
+            <p class="after-note">{{ a.note }}</p>
+          </div>
+          <span class="after-tag">{{ a.tag }}</span>
+        </div>
+        {%- endfor %}
+        <div class="after-row after-next">
+          <span class="after-year">2026</span>
+          <div class="after-main"><span class="after-ghost">The next entry is being written now.</span></div>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <div class="fbrand">The List</div>
+        <p>A visual field guide to the ~30 works Ilya Sutskever reportedly named as the core of modern AI — the version widely circulated online. Summaries were drafted for this guide and should be read alongside, not in place of, the originals.</p>
+        <p class="disclaim">Titles, years, and links verified against canonical sources (arXiv, author blogs, course pages). The prologue shows the primary sources as clippings: the Dallas Innovates interview (Feb 2, 2023), Carmack's X post (Feb 6, 2023), and the tweet that surfaced the reconstructed folder (May 7, 2024). The list itself was never confirmed by Sutskever — treat it as lore, not gospel. The Afterward plate (2020&nbsp;→&nbsp;today) is this guide's own curation, not part of the circulated list.</p>
+      </div>
+      <div>
+        <p style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px;">Colophon</p>
+        <p>Built with Eleventy. Display set in Iowan Old Style / Palatino; data and labels in the system monospace. Theme palette validated for colour-vision deficiency. No trackers, no external dependencies.</p>
+        <p class="disclaim">Assembled by Barış Özmen with Claude.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top" title="Back to top">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div class="tooltip" id="tooltip"></div>
+</div>
+
+<script id="atlas-data" type="application/json">{{ atlas.client | jsonify | safe }}</script>
+<script src="js/atlas.js" defer></script>
+</body>
+</html>

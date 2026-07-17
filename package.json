@@ -1,0 +1,15 @@
+{
+  "name": "ilya-list-atlas",
+  "version": "1.0.0",
+  "description": "The List — a visual field guide to Ilya Sutskever's ~30 papers on modern AI. Built with Eleventy.",
+  "scripts": {
+    "build": "eleventy && node inline.js",
+    "serve": "eleventy --serve --port=8123",
+    "clean": "rm -rf _site dist"
+  },
+  "author": "Barış Özmen",
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "year": 2020,
+    "title": "Language Models are Few-Shot Learners (GPT-3)",
+    "authors": "Brown, Mann, Ryder, Subbiah, et al. · OpenAI",
+    "url": "https://arxiv.org/abs/2005.14165",
+    "tag": "Scale",
+    "note": "The scaling-laws bet, cashed in: at 175 billion parameters, a language model starts learning new tasks from the prompt alone. In-context learning arrives, and “just make it bigger” becomes a research program."
+  },
+  {
+    "year": 2020,
+    "title": "Denoising Diffusion Probabilistic Models",
+    "authors": "Ho, Jain, Abbeel · UC Berkeley",
+    "url": "https://arxiv.org/abs/2006.11239",
+    "tag": "Generation",
+    "note": "Generate by learning to reverse noise, one small step at a time. The quiet paper behind the image-synthesis explosion — Stable Diffusion, DALL·E 2, and today’s video models all stand on it."
+  },
+  {
+    "year": 2020,
+    "title": "An Image is Worth 16×16 Words (ViT)",
+    "authors": "Dosovitskiy, Beyer, Kolesnikov, et al. · Google",
+    "url": "https://arxiv.org/abs/2010.11929",
+    "tag": "Architecture",
+    "note": "The Transformer annexes vision: slice an image into patches and treat them as tokens. The list’s convolution chapter ends here — one architecture, every modality."
+  },
+  {
+    "year": 2021,
+    "title": "Learning Transferable Visual Models From Natural Language Supervision (CLIP)",
+    "authors": "Radford, Kim, Hallacy, et al. · OpenAI",
+    "url": "https://arxiv.org/abs/2103.00020",
+    "tag": "Multimodal",
+    "note": "Vision and language trained into one shared space with a contrastive objective. Zero-shot image understanding — and the connective tissue of the multimodal era."
+  },
+  {
+    "year": 2021,
+    "title": "Highly Accurate Protein Structure Prediction with AlphaFold",
+    "authors": "Jumper, Evans, Pritzel, et al. · DeepMind",
+    "url": "https://www.nature.com/articles/s41586-021-03819-2",
+    "tag": "Science",
+    "note": "Attention solves a fifty-year grand challenge of biology. The clearest proof that these ideas reach far beyond text — and the work behind the 2024 Nobel Prize in Chemistry."
+  },
+  {
+    "year": 2022,
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "authors": "Wei, Wang, Schuurmans, et al. · Google",
+    "url": "https://arxiv.org/abs/2201.11903",
+    "tag": "Reasoning",
+    "note": "Ask the model to think step by step, and at sufficient scale, reasoning appears. A one-sentence observation that grew into the entire reasoning-model era."
+  },
+  {
+    "year": 2022,
+    "title": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)",
+    "authors": "Ouyang, Wu, Jiang, et al. · OpenAI",
+    "url": "https://arxiv.org/abs/2203.02155",
+    "tag": "Alignment",
+    "note": "RLHF: fine-tune the raw predictor on human preferences until it becomes helpful. The recipe that turned base models into assistants — ChatGPT is this paper, productized."
+  },
+  {
+    "year": 2022,
+    "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+    "authors": "Hoffmann, Borgeaud, Mensch, et al. · DeepMind",
+    "url": "https://arxiv.org/abs/2203.15556",
+    "tag": "Scale",
+    "note": "The scaling laws, corrected: the field’s models were oversized and underfed. Scaling parameters and data together rewrote every lab’s training recipe overnight."
+  },
+  {
+    "year": 2022,
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "authors": "Dao, Fu, Ermon, Rudra, Ré · Stanford",
+    "url": "https://arxiv.org/abs/2205.14135",
+    "tag": "Systems",
+    "note": "Exact attention, reordered around the GPU’s memory hierarchy. The systems insight — in GPipe’s lineage — that made long context windows economical."
+  },
+  {
+    "year": 2023,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "authors": "Touvron, Lavril, Izacard, et al. · Meta",
+    "url": "https://arxiv.org/abs/2302.13971",
+    "tag": "Open",
+    "note": "Frontier-class weights, released to researchers — then to everyone. LLaMA seeded the open ecosystem: fine-tunes, local inference, and a thousand startups."
+  },
+  {
+    "year": 2023,
+    "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+    "authors": "Rafailov, Sharma, Mitchell, et al. · Stanford",
+    "url": "https://arxiv.org/abs/2305.18290",
+    "tag": "Alignment",
+    "note": "Preference alignment reduced to a simple classification loss — RLHF without the reinforcement learning. Elegance in the spirit of the original list."
+  },
+  {
+    "year": 2023,
+    "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+    "authors": "Gu, Dao · CMU & Princeton",
+    "url": "https://arxiv.org/abs/2312.00752",
+    "tag": "Architecture",
+    "note": "The first serious rival to attention since 2017: selective state spaces with linear-time inference. Win or lose, it reopened the architecture question the Transformer had closed."
+  },
+  {
+    "year": 2024,
+    "title": "Learning to Reason with LLMs (o1)",
+    "authors": "OpenAI",
+    "url": "https://openai.com/index/learning-to-reason-with-llms/",
+    "tag": "Reasoning",
+    "note": "A model trained by reinforcement learning to think before it answers — and with it, a new scaling axis: performance grows with test-time compute, not just training compute."
+  },
+  {
+    "year": 2025,
+    "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "authors": "DeepSeek-AI",
+    "url": "https://arxiv.org/abs/2501.12948",
+    "tag": "Reasoning",
+    "note": "Reasoning emerges from pure reinforcement learning on verifiable problems — no human step-by-step labels — published openly, weights and all."
+  }
+]
