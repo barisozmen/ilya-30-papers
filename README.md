@@ -15,6 +15,7 @@ no runtime dependencies, no trackers, no external requests.
 npm install
 npm run serve      # live-reload dev server at http://localhost:8080
 npm run build      # production build -> _site/ and single-file bundles in dist/
+npm test           # verify both standalone and Cloudflare subpath builds
 npm run clean
 ```
 
@@ -37,16 +38,33 @@ src/
                    # scatter charts, filters/sort/resolution controls
 .eleventy.js       # config: passthrough css/js, jsonify + pad2 filters
 inline.js          # post-build: folds css/js into single-file bundles
+scripts/           # Cloudflare subpath build + generated-output verification
+wrangler.jsonc     # Cloudflare Static Assets route for bozmen.io
 tools/
   capture-sources/ # puppeteer tooling that produced the src/img screenshots
 ```
 
 ## Build outputs
 
-- `_site/` — the static site (index.html + `css/` + `js/`). Deploy this directory
-  anywhere (GitHub Pages, a static host, an object store).
+- `_site/` — the conventional static build (index.html + `css/` + `js/`).
 - `dist/index.html` — the whole site as one self-contained file.
 - `dist/artifact.html` — body-only variant used for the claude.ai Artifact.
+- `.cloudflare-assets/deep-learning-canon/` — the production build mounted at the
+  canonical `https://bozmen.io/deep-learning-canon/` path.
+
+## Production
+
+Cloudflare Static Assets is the only production host. The route is deliberately scoped
+to `/deep-learning-canon*`; every other `bozmen.io` request continues to the Rails origin.
+
+```bash
+npm run build:cloudflare   # generate and verify the path-shaped asset bundle
+npm run deploy:cloudflare  # build, verify, and deploy with Wrangler
+```
+
+Pushes to `main` deploy through `.github/workflows/deploy-cloudflare.yml`. The workflow
+requires repository secrets named `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+GitHub Pages is intentionally disabled and is not a deployment target.
 
 ## Editing the data
 

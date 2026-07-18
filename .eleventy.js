@@ -13,7 +13,12 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("pad2", (n) => (n < 10 ? "0" + n : "" + n));
 
   return {
-    dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
+    dir: {
+      input: "src",
+      output: process.env.ELEVENTY_OUTPUT_DIR || "_site",
+      includes: "_includes",
+      data: "_data",
+    },
     htmlTemplateEngine: "njk",
     markdownTemplateEngine: "njk",
   };
