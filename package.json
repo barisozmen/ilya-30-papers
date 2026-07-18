@@ -4,11 +4,18 @@
   "description": "The List — a visual field guide to Ilya Sutskever's ~30 papers on modern AI. Built with Eleventy.",
   "scripts": {
     "build": "eleventy && node inline.js",
+    "build:cloudflare": "node scripts/build-cloudflare.js && node scripts/verify-cloudflare-build.js",
     "serve": "eleventy --serve --port=8123",
-    "clean": "rm -rf _site dist"
+    "dev:cloudflare": "npm run build:cloudflare && npx --yes wrangler@4.111.0 dev",
+    "deploy:cloudflare": "npm run build:cloudflare && npx --yes wrangler@4.111.0 deploy",
+    "test": "npm run build && npm run build:cloudflare",
+    "clean": "rm -rf _site dist .cloudflare-assets .wrangler"
   },
   "author": "Barış Özmen",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0"
   }
